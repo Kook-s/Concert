@@ -5,6 +5,8 @@ import io.concert.domain.model.ConcertSchedule;
 import io.concert.domain.model.Seat;
 import io.concert.domain.repository.ConcertRepository;
 import io.concert.infra.redis.RedisSeatHoldRepository;
+import io.concert.support.code.ErrorType;
+import io.concert.support.exception.CoreException;
 import io.concert.support.type.SeatStatus;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -50,8 +52,9 @@ public class ConcertService {
     }
 
     public void assignmentSeat(Seat seat) {
-        Seat assignment = seat.assign();
-        concertRepository.saveSeat(assignment);
+        if (!concertRepository.assignSeatIfAvailable(seat.id())) {
+            throw new CoreException(ErrorType.SEAT_UNAVAILABLE, "좌석 ID: " + seat.id());
+        }
 
         redisSeatHoldRepository.save(seat.id(), Duration.ofMinutes(5));
     }

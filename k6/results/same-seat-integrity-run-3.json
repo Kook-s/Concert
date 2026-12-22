@@ -1,0 +1,205 @@
+{
+    "setup_data": {
+        "tokens": [
+            "44356bf7-3ea8-3d28-8909-8200396bac42",
+            "4e6fb17a-ab84-3660-94ba-5382a8dce184",
+            "44d647ad-6749-3dbd-ab32-1f847e93e6fc",
+            "208a9b8c-3c6b-316b-a642-e064d043267b",
+            "64fc3c69-d416-3962-9591-5af3ecf6aae0",
+            "31003962-de67-3148-be0e-e00bf772602e",
+            "b2b4a267-cd2c-3b44-8ca7-c6026ea1cfd9",
+            "ce4a9d86-63fa-3c27-ab25-b586cc769f80",
+            "378e4b72-66f3-3eef-b769-8dba10ccab63",
+            "e1d699b5-ff57-3bb6-ae34-1f797acd8347",
+            "288424b6-f493-35a5-948e-0b88214ce871",
+            "072399c0-bcea-3070-84df-1340fd58fcc0",
+            "a4dc9711-d004-345c-805f-d6c4b1798788",
+            "e22adcda-399e-30cf-ac96-c9db6da57099",
+            "e32c8481-57bd-379e-9a56-84484ecbc669",
+            "4e0d8690-bfa8-3592-adf8-15e11c456302",
+            "c20ffa95-75a3-3598-aa75-b40bbc848f6a",
+            "585c6bc6-a5db-3523-a468-15da02b22076",
+            "ee6304c6-8cfb-3d18-8afd-850106401ecd",
+            "4df09aae-9946-360a-9a7c-4d6d470ef97a",
+            "54db3c73-6fb4-35a6-9f06-f048ee03c921",
+            "1b0dd36f-4779-3073-acae-e386a8d007aa",
+            "2c569e15-c9a5-3997-8687-74b94b846212",
+            "d10d3300-a96c-318b-b42b-12fa3531eeea",
+            "747f4eb5-5488-3f3a-9c7b-4748ef946924",
+            "0a5bafe1-5158-3b34-8963-0c9e217dd75e",
+            "94c0e2e5-9713-3d77-9cd1-d50f79b3d40c",
+            "8d6e41ea-d1da-3eae-b7ef-d358cb1bfa32",
+            "43571979-15cb-3229-a91c-e17b77846177",
+            "f9d5d5b9-52ff-3daf-b8ce-bb40ad29de99",
+            "37abaed7-8bbb-3154-82e0-5cb956df8fd6",
+            "6f932fbb-905c-3dfa-b743-0bac7e3bb576",
+            "43c104c3-fbb5-315a-88a5-c67485903438",
+            "11d48ee1-6c5f-3710-afe7-5c4c953ee160",
+            "37c83347-5ffa-30b6-9de7-895b4e2bbea8",
+            "fb85980c-dc35-34db-bc95-4f13699c4cb5",
+            "d16499bc-76a5-3b64-965e-f5feba0de65e",
+            "3638c6fa-4806-3374-9940-3d5298831882",
+            "a8784337-badf-3b16-8b50-f36ccba41e43",
+            "8590e3c3-14c9-379c-a05b-9afa69b6813b",
+            "77b0a87e-55ab-3043-b89e-f25e0d9ac5d7",
+            "41a81098-f3e5-3ac4-a25a-56cae2294ba2",
+            "0d4b22ac-688d-30b5-aaf4-064f990e50ab",
+            "de18d810-7b58-3aea-bb1e-9f8d821f42cc",
+            "66b2ca09-43ae-3e15-926c-7b5cbd78ea26",
+            "d519aef6-8e2f-3f3f-82fc-29eb21c2f40f",
+            "25265dd3-9027-366a-ad34-69542d104854",
+            "0f30b94b-cd89-380b-940b-e06af11afee0",
+            "c1458daa-aca7-3bd6-9e46-032a92c70011",
+            "68473264-b618-3537-953a-8b272c90b687"
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {}
+    },
+    "metrics": {
+        "http_req_duration": {
+            "avg": 38.11075000000001,
+            "min": 3.005,
+            "med": 14.4585,
+            "max": 124.679,
+            "p(90)": 103.6714,
+            "p(95)": 114.50029999999998
+        },
+        "reservation_unexpected_responses": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "reservation_contention_duration": {
+            "min": 15.941,
+            "med": 72.3665,
+            "max": 124.679,
+            "p(90)": 114.6746,
+            "p(95)": 119.20649999999999,
+            "avg": 72.20428,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "data_sent": {
+            "rate": 59538.21259272825,
+            "count": 19832
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "iterations": {
+            "rate": 150.10642545564806,
+            "count": 50
+        },
+        "reservation_lock_timeout": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_sending": {
+            "p(90)": 0.1082,
+            "p(95)": 0.17454999999999993,
+            "avg": 0.06271,
+            "min": 0.003,
+            "med": 0.012,
+            "max": 1.468
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 100,
+            "value": 0
+        },
+        "data_received": {
+            "count": 22401,
+            "rate": 67250.68073263945
+        },
+        "http_req_blocked": {
+            "p(95)": 1.10345,
+            "avg": 0.21299999999999997,
+            "min": 0.001,
+            "med": 0.0665,
+            "max": 1.455,
+            "p(90)": 0.7343999999999999
+        },
+        "http_req_connecting": {
+            "avg": 0.13236,
+            "min": 0,
+            "med": 0.047,
+            "max": 1.413,
+            "p(90)": 0.4896000000000001,
+            "p(95)": 0.72515
+        },
+        "http_req_receiving": {
+            "avg": 0.060329999999999995,
+            "min": 0.02,
+            "med": 0.054,
+            "max": 0.272,
+            "p(90)": 0.0881,
+            "p(95)": 0.10639999999999997
+        },
+        "reservation_server_error_rate": {
+            "passes": 0,
+            "fails": 50,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 100,
+            "rate": 300.21285091129613
+        },
+        "http_req_waiting": {
+            "max": 124.631,
+            "p(90)": 103.56760000000001,
+            "p(95)": 114.3762,
+            "avg": 37.98771,
+            "min": 2.947,
+            "med": 14.206
+        },
+        "reservation_success": {
+            "count": 1,
+            "rate": 3.0021285091129615,
+            "thresholds": {
+                "count==1": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 38.11075000000001,
+            "min": 3.005,
+            "med": 14.4585,
+            "max": 124.679,
+            "p(90)": 103.6714,
+            "p(95)": 114.50029999999998
+        },
+        "iteration_duration": {
+            "avg": 72.77643345999999,
+            "min": 16.523625,
+            "med": 72.596,
+            "max": 124.848792,
+            "p(90)": 114.8767455,
+            "p(95)": 120.12039809999999
+        },
+        "reservation_contention_rejected": {
+            "count": 49,
+            "rate": 147.1042969465351,
+            "thresholds": {
+                "count==49": false
+            }
+        }
+    }
+}

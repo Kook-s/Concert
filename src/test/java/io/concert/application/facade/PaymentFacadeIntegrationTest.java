@@ -1,5 +1,6 @@
 package io.concert.application.facade;
 
+import io.concert.IntegrationTestSupport;
 import io.concert.domain.model.Payment;
 import io.concert.domain.model.Point;
 import io.concert.domain.model.Queue;
@@ -18,7 +19,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
 
 import java.time.LocalDateTime;
 import java.util.concurrent.CountDownLatch;
@@ -28,8 +28,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
-class PaymentFacadeIntegrationTest {
+class PaymentFacadeIntegrationTest extends IntegrationTestSupport {
 
     Logger logger = LoggerFactory.getLogger(PaymentFacadeIntegrationTest.class);
 

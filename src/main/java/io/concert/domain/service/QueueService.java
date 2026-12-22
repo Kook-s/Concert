@@ -7,8 +7,7 @@ import io.concert.support.exception.CoreException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.HashSet;
-import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -18,19 +17,7 @@ public class QueueService {
     private static final long MAX_ACTIVE_TOKENS =200;
 
     public Queue issueToken(Long userId) {
-        Long activateCount = queueRepository.getActiveTokenCount();
-
-        Long rank = queueRepository.getWaitingTokenCount();
-
-        Queue token = Queue.createToken(userId, activateCount, rank);
-
-        if (token.checkStatus()) {
-            queueRepository.saveActiveToken(token.token());
-        } else {
-            queueRepository.saveWaitingToken(token.token());
-        }
-
-        return token;
+        return queueRepository.issueToken(userId, Queue.createTokenValue(userId), MAX_ACTIVE_TOKENS);
     }
 
     public void expireToken(String token) {
@@ -38,25 +25,28 @@ public class QueueService {
     }
 
     public void validateToken(String token) {
-        boolean exists = queueRepository.activeTokenExist(token);
-        if (!exists) throw new CoreException(ErrorType.TOKEN_INVALID, "유효하지 않은 토큰입니다.");
+        if (queueRepository.findActiveTokenUser(token).isEmpty()) {
+            throw new CoreException(ErrorType.TOKEN_INVALID, "유효하지 않은 토큰입니다.");
+        }
     }
 
-    public Queue getToken(String token) {
-        return queueRepository.findToken(token);
+    public void validateTokenOwner(String token, Long userId) {
+        Long tokenUserId = queueRepository.findActiveTokenUser(token)
+                .orElseThrow(() -> new CoreException(ErrorType.TOKEN_INVALID, "유효하지 않은 토큰입니다."));
+        if (!Objects.equals(tokenUserId, userId)) {
+            throw new CoreException(ErrorType.TOKEN_INVALID, "토큰 사용자와 요청 사용자가 일치하지 않습니다.");
+        }
+    }
+
+    public Queue getToken(String token, Long userId) {
+        Queue queue = queueRepository.findToken(token);
+        if (!Objects.equals(queue.userId(), userId)) {
+            throw new CoreException(ErrorType.TOKEN_INVALID, "토큰 사용자와 요청 사용자가 일치하지 않습니다.");
+        }
+        return queue;
     }
 
     public void updateActiveTokens() {
-        long activateCount = queueRepository.getActiveTokenCount();
-
-        if (activateCount < MAX_ACTIVE_TOKENS) {
-            long neededTokens = MAX_ACTIVE_TOKENS - activateCount;
-            List<Object> waitingTokens = queueRepository.getWaitingTokens(neededTokens);
-
-            if (!waitingTokens.isEmpty()) {
-                queueRepository.removeWaitingToken(new HashSet<>(waitingTokens));
-                waitingTokens.forEach(queueRepository::saveActiveToken);
-            }
-        }
+        queueRepository.promoteWaitingTokens(MAX_ACTIVE_TOKENS);
     }
 }

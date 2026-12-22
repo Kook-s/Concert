@@ -1,5 +1,6 @@
 package io.concert.application.facade;
 
+import io.concert.IntegrationTestSupport;
 import io.concert.application.dto.SeatResult;
 import io.concert.domain.model.Concert;
 import io.concert.domain.model.ConcertSchedule;
@@ -9,18 +10,15 @@ import io.concert.support.type.SeatStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.springframework.test.annotation.DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD;
 
 @SpringBootTest
-@DirtiesContext(classMode = BEFORE_EACH_TEST_METHOD)
-class ConcertFacadeIntegrationTest {
+class ConcertFacadeIntegrationTest extends IntegrationTestSupport {
 
     @Autowired
     private ConcertFacade concertFacade;

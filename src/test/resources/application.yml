@@ -16,11 +16,11 @@ spring:
     password: ${DB_PASSWORD:concert123}
   sql:
     init:
-      mode: always
+      mode: never
   jpa:
     hibernate:
-      ddl-auto: create-drop
-    defer-datasource-initialization: true
+      ddl-auto: create
+    defer-datasource-initialization: false
     properties:
       hibernate:
         format_sql: false
@@ -39,6 +39,8 @@ spring:
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    listener:
+      ack-mode: manual
 
 event:
   payment:

@@ -1,0 +1,205 @@
+{
+    "metrics": {
+        "reservation_success": {
+            "count": 1,
+            "rate": 3.0518788892381594,
+            "thresholds": {
+                "count==1": false
+            }
+        },
+        "iteration_duration": {
+            "avg": 65.68914254,
+            "min": 11.149167,
+            "med": 66.2054795,
+            "max": 119.461208,
+            "p(90)": 107.92936279999999,
+            "p(95)": 113.8549773
+        },
+        "reservation_contention_duration": {
+            "avg": 65.33038,
+            "min": 10.813,
+            "med": 65.93299999999999,
+            "max": 119.234,
+            "p(90)": 106.9842,
+            "p(95)": 113.6639,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_connecting": {
+            "med": 0.052,
+            "max": 0.3,
+            "p(90)": 0.19210000000000002,
+            "p(95)": 0.23324999999999999,
+            "avg": 0.07738000000000002,
+            "min": 0
+        },
+        "http_req_sending": {
+            "p(90)": 0.06730000000000001,
+            "p(95)": 0.08904999999999999,
+            "avg": 0.025700000000000004,
+            "min": 0.004,
+            "med": 0.011,
+            "max": 0.173
+        },
+        "http_req_blocked": {
+            "avg": 0.09302000000000002,
+            "min": 0.001,
+            "med": 0.064,
+            "max": 0.331,
+            "p(90)": 0.2285,
+            "p(95)": 0.2564499999999999
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 100,
+            "value": 0
+        },
+        "reservation_contention_rejected": {
+            "count": 49,
+            "rate": 149.54206557266983,
+            "thresholds": {
+                "count==49": false
+            }
+        },
+        "reservation_server_error_rate": {
+            "fails": 50,
+            "passes": 0,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_req_duration": {
+            "avg": 34.69765,
+            "min": 3.105,
+            "med": 12.1155,
+            "max": 119.234,
+            "p(90)": 97.408,
+            "p(95)": 106.8671
+        },
+        "http_req_waiting": {
+            "min": 3.043,
+            "med": 11.9905,
+            "max": 119.209,
+            "p(90)": 97.3631,
+            "p(95)": 106.82334999999999,
+            "avg": 34.6119
+        },
+        "iterations": {
+            "count": 50,
+            "rate": 152.59394446190797
+        },
+        "http_reqs": {
+            "count": 100,
+            "rate": 305.18788892381593
+        },
+        "http_req_receiving": {
+            "avg": 0.06005000000000002,
+            "min": 0.017,
+            "med": 0.0565,
+            "max": 0.127,
+            "p(90)": 0.0921,
+            "p(95)": 0.10014999999999999
+        },
+        "data_received": {
+            "count": 22401,
+            "rate": 68365.13899782402
+        },
+        "reservation_lock_timeout": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "data_sent": {
+            "count": 19832,
+            "rate": 60524.862131371185
+        },
+        "reservation_unexpected_responses": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 12.1155,
+            "max": 119.234,
+            "p(90)": 97.408,
+            "p(95)": 106.8671,
+            "avg": 34.69765,
+            "min": 3.105
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        }
+    },
+    "setup_data": {
+        "tokens": [
+            "45079339-010c-3389-a7b3-5fbaf696d36b",
+            "a9d257ea-e75e-32ad-bfd2-c404304e029d",
+            "6e5fc2bc-3334-3f26-ba3e-5be884cd655e",
+            "bc8fef6d-8a01-333d-9af1-edf2ac367a53",
+            "8e14b468-079f-3c15-82f6-e5874bb155f4",
+            "ffdf0ad1-dc4b-3e87-8c41-f1c6c3148cc7",
+            "8259718f-7563-3667-ab60-937152183b30",
+            "f76feb1b-944d-3bd4-917a-5b0b04bf2840",
+            "04904a43-e6b7-3eff-8900-bd093f73019f",
+            "df941819-0927-3b67-a041-2188605133bf",
+            "13135664-ac69-38aa-a767-8b99f4cc540b",
+            "c77dc767-f324-38c3-992f-ca45b739a0a8",
+            "8740f09e-6065-39b9-8cd3-8cde09b8b274",
+            "5c5425eb-12bf-3295-b6cb-4aaa8b12e623",
+            "6ae109bc-e8ee-3410-b91f-a8d913c47e88",
+            "a63e00a8-4e0c-328b-b113-4d69879ebd1b",
+            "8f90e53e-72e0-3d15-a03f-d6f6ecd3dd42",
+            "afe438ef-41de-3d6a-b5a1-2cc6cebca197",
+            "429fc3d2-8a58-3880-a557-a9b46362130d",
+            "ae85249d-c852-3d8f-9805-d244bdc3100e",
+            "4d4c43db-7fcd-304c-a7f6-070638ae4c54",
+            "04a767f8-295f-303a-a1f1-d5bbf3045d10",
+            "4a159585-d3e0-3165-9ea2-464faf9a69f8",
+            "0b1eb2c3-d341-35e8-905e-6267af5f2966",
+            "328e8b74-7288-31f8-9cc7-539d61acb7a0",
+            "208cfd9e-736c-3b30-b2e9-0dcb22a58ace",
+            "53f1248b-c803-316a-b2d8-d8e008ee60d8",
+            "9f0cdbc0-a58a-38b9-a5c1-c45cdea7f9ef",
+            "7c53365d-def6-3bcd-81f8-32e7e6bd43c1",
+            "a8d61c96-4c50-33cf-aae8-ed0e7a48ec59",
+            "d214e567-6500-316d-8908-6300685b911a",
+            "2b4498c1-3f40-30ab-b16d-723ab0b83ed2",
+            "37144e07-3c4c-3494-8e78-7db1ba610f0d",
+            "aa7235ce-f5aa-3c90-9c72-1600ba131820",
+            "571b204f-e457-3ec1-afe8-32ea8278480f",
+            "283ef87b-6f7b-319d-957c-60b252b81a71",
+            "2c5d592f-0be3-3ac5-ae4e-ee990043c314",
+            "296ddf06-7de8-3b45-b2ab-e2249c2e0150",
+            "ff467b9c-d34a-372d-859e-5b976fbd31d0",
+            "4991c06e-8931-34b3-8407-cc8bbd0317a6",
+            "a26523b7-f435-3014-95ed-128d04a5e7de",
+            "cb1fc744-6e2e-3247-b308-e2aeffe6a659",
+            "424ea422-445c-33e9-8680-249fe189a3a9",
+            "696eb958-6ba4-35bf-98b3-968ea6deb8b4",
+            "2ff0bbda-8974-36a4-a93d-aae539ead2ad",
+            "af7bfd62-2dd4-348c-b7ce-9e588feb0d1a",
+            "4ebf9632-9b03-3d2c-a3eb-f44c7907d41d",
+            "663a41d1-fc1e-3eb4-9b27-a9154a25939b",
+            "f80316ec-0bc2-3e51-803c-73c139207f62",
+            "d426a5c9-01b4-39ff-b260-bb82b02e45a6"
+        ]
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {},
+        "name": "",
+        "path": ""
+    }
+}
