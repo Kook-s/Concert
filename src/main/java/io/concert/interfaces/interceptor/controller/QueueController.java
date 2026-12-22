@@ -24,7 +24,7 @@ public class QueueController {
     public ResponseEntity<QueueDto.QueueResponse> issueToken(
             @Valid @RequestBody QueueDto.QueueRequest queueRequest
     ) {
-        Queue token = queueFacade.issueToken("queue", queueRequest.userId());
+        Queue token = queueFacade.issueToken(queueRequest.userId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(QueueDto.QueueResponse.of(token));
     }

@@ -11,6 +11,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.CompletableFuture;
 
 @Slf4j
 @Component
@@ -20,14 +21,14 @@ public class KafkaMessageProducer implements MessageProducer {
     private final KafkaTemplate<String, String> kafkaTemplate;
 
     @Override
-    public void send(PaymentEvent event) {
+    public CompletableFuture<Void> send(PaymentEvent event) {
         try {
             ProducerRecord<String, String> producerRecord = new ProducerRecord<>(event.getTopic(), event.getKey(), event.getPayload());
             producerRecord.headers().add("payment-type", event.getType().getBytes(StandardCharsets.UTF_8));
-            kafkaTemplate.send(producerRecord);
+            return kafkaTemplate.send(producerRecord).thenApply(result -> null);
         } catch (Exception e) {
             log.error("Error publishing event to Kafka", e);
-            throw new CoreException(ErrorType.INTERNAL_ERROR, "Error publishing event to Kafka");
+            return CompletableFuture.failedFuture(e);
         }
     }
 }

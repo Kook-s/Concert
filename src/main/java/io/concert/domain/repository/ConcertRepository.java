@@ -21,6 +21,8 @@ public interface ConcertRepository {
 
     void saveSeat(Seat seat);
 
+    boolean assignSeatIfAvailable(Long seatId);
+
     Seat findSeat(Long seatId);
 
 

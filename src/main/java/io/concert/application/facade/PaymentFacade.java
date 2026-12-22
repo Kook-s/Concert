@@ -9,6 +9,7 @@ import io.concert.domain.service.*;
 import io.concert.support.aop.DistributedLock;
 import io.concert.support.type.ReservationStatus;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +25,7 @@ public class PaymentFacade {
     private final PaymentEventService paymentEventService;
 
     @DistributedLock(key = "#lockName")
+    @CacheEvict(value = "point", key = "#userId", cacheManager = "caffeineCacheManager")
     @Transactional
     public Payment processPayment(String lockName, String token, Long reservationId, Long userId) {
         Reservation reservation = reservationService.checkReservation(reservationId, userId);

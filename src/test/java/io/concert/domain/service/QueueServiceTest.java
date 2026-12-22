@@ -4,24 +4,27 @@ import io.concert.domain.model.Queue;
 import io.concert.domain.repository.QueueRepository;
 import io.concert.support.code.ErrorType;
 import io.concert.support.exception.CoreException;
-import org.assertj.core.api.Assertions;
+import io.concert.support.type.QueueStatus;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class QueueServiceTest {
+
+    private static final Long USER_ID = 1L;
+    private static final String TOKEN = "test-token";
 
     @Mock
     private QueueRepository queueRepository;
@@ -29,119 +32,74 @@ class QueueServiceTest {
     @InjectMocks
     private QueueService queueService;
 
-    private final Long USER_ID = 1L;
-    private final String TOKEN = "test-token";
-
     @Test
-    void 활성_토큰이_200_미만일_때_활성_토큰을_생성한다() {
-        // given
-        when(queueRepository.getActiveTokenCount()).thenReturn(150L); // 활성 토큰이 150개인 경우
-        when(queueRepository.getWaitingTokenCount()).thenReturn(0L); // 대기 토큰이 없는 경우
+    void 토큰_발급을_원자적_저장소에_위임한다() {
+        Queue expected = Queue.builder()
+                .userId(USER_ID)
+                .token(TOKEN)
+                .status(QueueStatus.ACTIVE)
+                .rank(0L)
+                .build();
+        when(queueRepository.issueToken(org.mockito.ArgumentMatchers.eq(USER_ID), anyString(), org.mockito.ArgumentMatchers.eq(200L)))
+                .thenReturn(expected);
 
-        // When
         Queue result = queueService.issueToken(USER_ID);
 
-        // Then
-        verify(queueRepository).saveActiveToken(result.token()); // 활성 상태이므로 활성 토큰이 저장되어야 함
-        verify(queueRepository, never()).saveWaitingToken(anyString()); // 대기열에 저장되지 않음
+        ArgumentCaptor<String> tokenCaptor = ArgumentCaptor.forClass(String.class);
+        verify(queueRepository).issueToken(org.mockito.ArgumentMatchers.eq(USER_ID), tokenCaptor.capture(), org.mockito.ArgumentMatchers.eq(200L));
+        assertThat(tokenCaptor.getValue()).isNotBlank();
+        assertThat(result).isEqualTo(expected);
     }
 
     @Test
-    void 활성_토큰이_200_이상일_때_대기열에_추가한다() {
-        // given
-        when(queueRepository.getActiveTokenCount()).thenReturn(200L); // 활성 토큰이 200개인 경우
-        when(queueRepository.getWaitingTokenCount()).thenReturn(1L); // 대기 토큰이 있는 경우
-
-        // When
-        Queue result = queueService.issueToken(USER_ID);
-
-        // Then
-        verify(queueRepository).saveWaitingToken(result.token()); // 활성 상태이므로 활성 토큰이 저장되어야 함
-        verify(queueRepository, never()).saveActiveToken(anyString()); // 대기열에 저장되지 않음
-    }
-
-    @Test
-    void 활성_토큰을_삭제한다() {
-        // given
-        doNothing().when(queueRepository).removeToken(TOKEN);
-
-        // when
+    void 토큰을_삭제한다() {
         queueService.expireToken(TOKEN);
-
-        // then
-        verify(queueRepository).removeToken(TOKEN); // removeToken 메소드가 호출되었는지 확인
-
+        verify(queueRepository).removeToken(TOKEN);
     }
 
     @Test
-    void 활성_토큰이면_유효성_검증에_통과한다() {
-        // given
-        when(queueRepository.activeTokenExist(TOKEN)).thenReturn(true); // 활성 토큰이 존재하는 경우
-
-        // when
+    void 활성_토큰이면_검증에_통과한다() {
+        when(queueRepository.findActiveTokenUser(TOKEN)).thenReturn(Optional.of(USER_ID));
         queueService.validateToken(TOKEN);
-
-        // then
-        verify(queueRepository).activeTokenExist(TOKEN); // activeTokenExist가 호출되었는지 확인
+        verify(queueRepository).findActiveTokenUser(TOKEN);
     }
 
     @Test
-    void 토큰이_없거나_대기_상태이면_유효성_검증시_에러를_반환한다() {
-        // given
-        when(queueRepository.activeTokenExist(TOKEN)).thenReturn(false); // 활성 토큰이 존재하지 않는 경우
+    void 활성_토큰이_아니면_검증에_실패한다() {
+        when(queueRepository.findActiveTokenUser(TOKEN)).thenReturn(Optional.empty());
 
-        // when & then
-        assertThrows(CoreException.class, () -> queueService.validateToken(TOKEN));
         assertThatThrownBy(() -> queueService.validateToken(TOKEN))
                 .isInstanceOf(CoreException.class)
                 .hasMessageContaining(ErrorType.TOKEN_INVALID.getMessage());
     }
 
     @Test
-    void 토큰을_조회한다() {
-        // given
-        Queue mockToken = mock(Queue.class);
-        when(queueRepository.findToken(TOKEN)).thenReturn(mockToken); // 지정된 토큰을 조회
+    void 토큰_소유자와_요청_사용자가_다르면_거절한다() {
+        when(queueRepository.findActiveTokenUser(TOKEN)).thenReturn(Optional.of(USER_ID));
 
-        // when
-        Queue result = queueService.getToken(TOKEN);
-
-        // then
-        assertThat(result).isEqualTo(mockToken); // 반환된 값이 올바른지 확인
+        assertThatThrownBy(() -> queueService.validateTokenOwner(TOKEN, 2L))
+                .isInstanceOf(CoreException.class)
+                .hasMessageContaining(ErrorType.TOKEN_INVALID.getMessage());
     }
 
     @Test
-    void 활성_토큰이_200개_미만이면_대기열_토큰을_활성_상태로_변경한다() {
-        // given
-        long activeTokenCount = 190L; // 예를 들어 현재 활성 토큰이 190개라고 가정
-        long neededTokens = 200L - activeTokenCount; // 필요 토큰 수는 10개
-        List<Object> waitingTokens = Arrays.asList("waiting-token1", "waiting-token2");
+    void 대기열_상태도_토큰_소유자가_일치할_때만_반환한다() {
+        Queue waiting = Queue.builder()
+                .userId(USER_ID)
+                .token(TOKEN)
+                .status(QueueStatus.WAITING)
+                .rank(1L)
+                .build();
+        when(queueRepository.findToken(TOKEN)).thenReturn(waiting);
 
-        when(queueRepository.getActiveTokenCount()).thenReturn(activeTokenCount);
-        when(queueRepository.getWaitingTokens(neededTokens)).thenReturn(waitingTokens);
-
-        // when
-        queueService.updateActiveTokens();
-
-        // then
-        verify(queueRepository).getActiveTokenCount();
-        verify(queueRepository).getWaitingTokens(neededTokens);
-        verify(queueRepository).removeWaitingToken(new HashSet<>(waitingTokens));
-
-        // 개별 토큰이 saveActiveToken으로 저장되었는지 확인
-        waitingTokens.forEach(token -> verify(queueRepository).saveActiveToken(token));
+        assertThat(queueService.getToken(TOKEN, USER_ID)).isEqualTo(waiting);
+        assertThatThrownBy(() -> queueService.getToken(TOKEN, 2L))
+                .isInstanceOf(CoreException.class);
     }
 
     @Test
-    void 활성_토큰이_200개_이상이면_대기열_토큰의_상태를_변경하지_않는다() {
-        // given
-        when(queueRepository.getActiveTokenCount()).thenReturn(200L); // 현재 활성 토큰이 200개
-
-        // when
+    void 대기열_승격을_원자적_저장소에_위임한다() {
         queueService.updateActiveTokens();
-
-        // then
-        verify(queueRepository, never()).getWaitingTokens(anyLong()); // 대기열에서 토큰을 가져오는 동작이 발생하지 않음
-
+        verify(queueRepository).promoteWaitingTokens(200L);
     }
 }

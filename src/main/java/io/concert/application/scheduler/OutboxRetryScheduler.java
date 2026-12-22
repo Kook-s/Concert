@@ -1,6 +1,6 @@
 package io.concert.application.scheduler;
 
-import io.concert.domain.component.port.MessageProducer;
+import io.concert.domain.component.event.PaymentEventDispatcher;
 import io.concert.domain.model.OutboxEvent;
 import io.concert.domain.model.PaymentEvent;
 import io.concert.domain.repository.OutboxRepository;
@@ -17,16 +17,16 @@ import java.util.List;
 public class OutboxRetryScheduler {
 
     private final OutboxRepository outboxRepository;
-    private final MessageProducer producer;
+    private final PaymentEventDispatcher dispatcher;
 
     @Scheduled(fixedDelay = 10000)
     public void retryFailOutboxEvents() {
-        List<OutboxEvent> failedEvents = outboxRepository.findByStatusNot(OutboxStatus.SEND_SUCCESS.name());
+        List<OutboxEvent> failedEvents = outboxRepository.findRetryableEvents();
 
         failedEvents.forEach(event -> {
             if (event.getStatus().equals(OutboxStatus.INIT.name()) && event.getCreatedAt().isAfter(LocalDateTime.now().minusMinutes(1)))
                 return;
-            producer.send(PaymentEvent.mapToPaymentEvent(event));
+            dispatcher.dispatch(PaymentEvent.mapToPaymentEvent(event));
         });
     }
 
