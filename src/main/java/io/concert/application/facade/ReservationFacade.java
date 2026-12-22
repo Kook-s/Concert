@@ -10,6 +10,7 @@ import io.concert.domain.service.ConcertService;
 import io.concert.domain.service.ReservationService;
 import io.concert.support.aop.DistributedLock;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,7 @@ public class ReservationFacade {
     private final ReservationService reservationService;
 
     @DistributedLock(key = "#lockName")
+    @CacheEvict(value = "shortLiveCache", key = "#command.scheduleId()", cacheManager = "redisCacheManager")
     @Transactional
     public ReservationResult reservation(String lockName, ReservationCommand command) {
         ConcertSchedule schedule = concertService.getSchedule(command.scheduleId());

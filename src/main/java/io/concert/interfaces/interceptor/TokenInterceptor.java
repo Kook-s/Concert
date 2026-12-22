@@ -13,7 +13,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class TokenInterceptor implements HandlerInterceptor {
+    public class TokenInterceptor implements HandlerInterceptor {
 
     private final QueueService queueService;
     private static final String TOKEN = "Token";
@@ -22,7 +22,7 @@ public class TokenInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String token = request.getHeader(TOKEN);
 
-        log.info("Receive request for URI: {} with Token: {}", request.getRequestURI(), token);
+        log.debug("Receive protected request for URI: {}", request.getRequestURI());
 
         if (token == null || token.isEmpty()) {
             throw new CoreException(ErrorType.MISSING_TOKEN, null);

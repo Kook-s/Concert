@@ -73,6 +73,16 @@ public class ConcertRepositoryImpl implements ConcertRepository {
     }
 
     @Override
+    public boolean assignSeatIfAvailable(Long seatId) {
+        return seatJpaRepository.assignIfAvailable(
+                seatId,
+                SeatStatus.AVAILABLE,
+                SeatStatus.UNAVAILABLE,
+                LocalDateTime.now()
+        ) == 1;
+    }
+
+    @Override
     public Seat findSeat(Long seatId) {
         return seatJpaRepository.findById(seatId)
                 .map(SeatEntity::of)

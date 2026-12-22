@@ -23,8 +23,7 @@ public record Queue(
         QueueStatus status = (rank == 0 && activeCount < 200) ? QueueStatus.ACTIVE : QueueStatus.WAITING;
         LocalDateTime now = LocalDateTime.now();
 
-        String userData = userId + now.toString();
-        String token = UUID.nameUUIDFromBytes(userData.getBytes()).toString();
+        String token = createTokenValue(userId);
 
         return Queue.builder()
                 .userId(userId)
@@ -33,6 +32,11 @@ public record Queue(
                 .expiredAt((status == QueueStatus.ACTIVE) ? now.plusMinutes(10) : null)
                 .rank((status == QueueStatus.WAITING) ? rank + 1 : 0)
                 .build();
+    }
+
+    public static String createTokenValue(Long userId) {
+        String userData = userId + LocalDateTime.now().toString() + UUID.randomUUID();
+        return UUID.nameUUIDFromBytes(userData.getBytes()).toString();
     }
 
     public Queue expired() {

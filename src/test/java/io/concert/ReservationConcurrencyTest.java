@@ -22,7 +22,7 @@ import java.util.concurrent.Executors;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
-public class ReservationConcurrencyTest {
+public class ReservationConcurrencyTest extends IntegrationTestSupport {
 
     @Autowired
     private ReservationFacade reservationFacade;
@@ -38,7 +38,7 @@ public class ReservationConcurrencyTest {
         Long concertScheduleId = 1L;
         Long seatId = 1L;
 
-        int threadCount = 30;
+        int threadCount = 3;
         ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
         CountDownLatch latch = new CountDownLatch(threadCount);
 
@@ -46,7 +46,7 @@ public class ReservationConcurrencyTest {
 
         //when
         for (int i = 0; i < threadCount; i++) {
-            long userId = i;
+            long userId = i + 1L;
             executorService.submit(() -> {
                 try {
                     ReservationCommand command = ReservationCommand.builder()

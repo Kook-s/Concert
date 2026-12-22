@@ -10,6 +10,9 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(uniqueConstraints = {
+        @UniqueConstraint(name = "uk_outbox_uuid", columnNames = "uuid")
+})
 @Getter
 @Builder
 @NoArgsConstructor
@@ -39,10 +42,10 @@ public class OutboxEntity {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    @Column(nullable = false)
+    @Column
     private LocalDateTime processedAt;
 
-    @Column(nullable = false)
+    @Column(nullable = false, updatable = false)
     private String uuid;
 
     public OutboxEvent of() {

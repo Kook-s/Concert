@@ -1,5 +1,6 @@
 package io.concert.application.facade;
 
+import io.concert.IntegrationTestSupport;
 import io.concert.domain.model.Point;
 import io.concert.domain.service.PointService;
 import io.concert.infra.repository.jpa.PointJpaRepository;
@@ -8,18 +9,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.annotation.DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD;
 
 @SpringBootTest
-@DirtiesContext(classMode = BEFORE_EACH_TEST_METHOD)
-class PointFacadeIntegrationTest {
+class PointFacadeIntegrationTest extends IntegrationTestSupport {
 
     Logger logger = LoggerFactory.getLogger(PointFacadeIntegrationTest.class);
 
@@ -62,6 +60,15 @@ class PointFacadeIntegrationTest {
         assertThat(fetchedPoint.userId()).isEqualTo(USER_ID);
     }
 
+    @Test
+    void 충전_후_포인트_캐시를_무효화한다() {
+        assertThat(pointFacade.getPoint(USER_ID).amount()).isZero();
+
+        pointFacade.chargePoint("userId:" + USER_ID, USER_ID, 500L);
+
+        assertThat(pointFacade.getPoint(USER_ID).amount()).isEqualTo(500L);
+    }
+
 //    @Test
     @Transactional
     void 낙관적락_사용자가_동시에_여러_번_충전을_요청하면_모두_성공한다() throws InterruptedException {
@@ -102,7 +109,6 @@ class PointFacadeIntegrationTest {
     }
 
     @Test
-    @Transactional
     void 분산락_사용자가_동시에_여러_번_충전을_요청하면_모두_성공한다() throws InterruptedException {
         // given
         long chargeAmount = 100L;

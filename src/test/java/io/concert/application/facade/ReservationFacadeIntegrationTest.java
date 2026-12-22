@@ -1,5 +1,6 @@
 package io.concert.application.facade;
 
+import io.concert.IntegrationTestSupport;
 import io.concert.application.dto.ReservationCommand;
 import io.concert.application.dto.ReservationResult;
 import io.concert.domain.model.ConcertSchedule;
@@ -16,7 +17,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -26,11 +26,9 @@ import java.util.concurrent.Executors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.springframework.test.annotation.DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD;
 
 @SpringBootTest
-@DirtiesContext(classMode = BEFORE_EACH_TEST_METHOD)
-class ReservationFacadeIntegrationTest {
+class ReservationFacadeIntegrationTest extends IntegrationTestSupport {
 
     Logger logger = LoggerFactory.getLogger(ReservationFacadeIntegrationTest.class);
 

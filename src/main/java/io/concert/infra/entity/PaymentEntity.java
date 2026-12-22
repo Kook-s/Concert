@@ -11,7 +11,9 @@ import java.time.LocalDateTime;
 
 @Entity(name = "payment")
 @Builder
-@Table
+@Table(uniqueConstraints = {
+        @UniqueConstraint(name = "uk_payment_reservation", columnNames = "reservation_id")
+})
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -22,10 +24,11 @@ public class PaymentEntity {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "reservation_id", nullable = false)
     private ReservationEntity reservation;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private UserEntity user;
 
     private int amount;
