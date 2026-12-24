@@ -38,3 +38,4 @@ out/
 
 ### sql ###
 **/data.sql
+!src/test/resources/data.sql

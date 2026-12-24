@@ -1,0 +1,97 @@
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE processed_payment_event;
+TRUNCATE TABLE outbox_entity;
+TRUNCATE TABLE payment;
+TRUNCATE TABLE reservation;
+TRUNCATE TABLE point;
+TRUNCATE TABLE seat;
+TRUNCATE TABLE concert_schedule;
+TRUNCATE TABLE concert;
+TRUNCATE TABLE users;
+SET FOREIGN_KEY_CHECKS = 1;
+
+INSERT INTO users (id, username) VALUES
+  (1, 'user1'),
+  (2, 'user2'),
+  (3, 'user3'),
+  (4, 'user4'),
+  (5, 'user5'),
+  (6, 'user6'),
+  (7, 'user7'),
+  (8, 'user8'),
+  (9, 'user9'),
+  (10, 'user10');
+
+INSERT INTO point (id, user_id, amount, last_update_at) VALUES
+  (1, 1, 0, CURRENT_TIMESTAMP),
+  (2, 2, 0, CURRENT_TIMESTAMP),
+  (3, 3, 0, CURRENT_TIMESTAMP),
+  (4, 4, 0, CURRENT_TIMESTAMP),
+  (5, 5, 0, CURRENT_TIMESTAMP),
+  (6, 6, 0, CURRENT_TIMESTAMP),
+  (7, 7, 0, CURRENT_TIMESTAMP),
+  (8, 8, 0, CURRENT_TIMESTAMP),
+  (9, 9, 0, CURRENT_TIMESTAMP),
+  (10, 10, 0, CURRENT_TIMESTAMP);
+
+INSERT INTO concert (id, title, description, status) VALUES
+  (1, 'Open Concert', 'Load test concert', 'AVAILABLE'),
+  (2, 'Closed Concert', 'Closed concert', 'UNAVAILABLE');
+
+INSERT INTO concert_schedule (id, concert_id, reservation_at, deadline, concert_at) VALUES
+  (1, 1, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 7 DAY)),
+  (2, 1, DATE_SUB(NOW(), INTERVAL 1 HOUR), DATE_ADD(NOW(), INTERVAL 2 HOUR), DATE_ADD(NOW(), INTERVAL 14 DAY)),
+  (3, 1, DATE_ADD(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 2 DAY), DATE_ADD(NOW(), INTERVAL 20 DAY)),
+  (4, 1, DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 30 DAY));
+
+INSERT INTO seat (id, concert_schedule_id, seat_no, status, reservation_at, seat_price) VALUES
+  (1, 1, 1, 'AVAILABLE', NULL, 10000),
+  (2, 1, 2, 'AVAILABLE', NULL, 10000),
+  (3, 1, 3, 'AVAILABLE', NULL, 10000),
+  (4, 1, 4, 'AVAILABLE', NULL, 10000),
+  (5, 1, 5, 'AVAILABLE', NULL, 10000),
+  (6, 1, 6, 'AVAILABLE', NULL, 10000),
+  (7, 1, 7, 'AVAILABLE', NULL, 10000),
+  (8, 1, 8, 'AVAILABLE', NULL, 10000),
+  (9, 1, 9, 'AVAILABLE', NULL, 10000),
+  (10, 1, 10, 'AVAILABLE', NULL, 10000),
+  (11, 1, 11, 'AVAILABLE', NULL, 10000),
+  (12, 1, 12, 'AVAILABLE', NULL, 10000),
+  (13, 1, 13, 'AVAILABLE', NULL, 10000),
+  (14, 1, 14, 'AVAILABLE', NULL, 10000),
+  (15, 1, 15, 'AVAILABLE', NULL, 10000),
+  (16, 1, 16, 'AVAILABLE', NULL, 10000),
+  (17, 1, 17, 'AVAILABLE', NULL, 10000),
+  (18, 1, 18, 'AVAILABLE', NULL, 10000),
+  (19, 1, 19, 'AVAILABLE', NULL, 10000),
+  (20, 1, 20, 'AVAILABLE', NULL, 10000),
+  (21, 1, 21, 'AVAILABLE', NULL, 10000),
+  (22, 1, 22, 'AVAILABLE', NULL, 10000),
+  (23, 1, 23, 'AVAILABLE', NULL, 10000),
+  (24, 1, 24, 'AVAILABLE', NULL, 10000),
+  (25, 1, 25, 'AVAILABLE', NULL, 10000),
+  (26, 1, 26, 'UNAVAILABLE', DATE_SUB(NOW(), INTERVAL 1 MINUTE), 10000),
+  (27, 1, 27, 'AVAILABLE', NULL, 10000),
+  (28, 1, 28, 'AVAILABLE', NULL, 10000),
+  (29, 1, 29, 'AVAILABLE', NULL, 10000),
+  (30, 1, 30, 'AVAILABLE', NULL, 10000),
+  (31, 1, 31, 'AVAILABLE', NULL, 10000),
+  (32, 1, 32, 'AVAILABLE', NULL, 10000),
+  (33, 1, 33, 'AVAILABLE', NULL, 10000),
+  (34, 1, 34, 'AVAILABLE', NULL, 10000),
+  (35, 1, 35, 'AVAILABLE', NULL, 10000),
+  (36, 1, 36, 'AVAILABLE', NULL, 10000),
+  (37, 1, 37, 'AVAILABLE', NULL, 10000),
+  (38, 1, 38, 'AVAILABLE', NULL, 10000),
+  (39, 1, 39, 'AVAILABLE', NULL, 10000),
+  (40, 1, 40, 'AVAILABLE', NULL, 10000),
+  (41, 1, 41, 'AVAILABLE', NULL, 10000),
+  (42, 1, 42, 'AVAILABLE', NULL, 10000),
+  (43, 1, 43, 'AVAILABLE', NULL, 10000),
+  (44, 1, 44, 'AVAILABLE', NULL, 10000),
+  (45, 1, 45, 'AVAILABLE', NULL, 10000),
+  (46, 1, 46, 'AVAILABLE', NULL, 10000),
+  (47, 1, 47, 'AVAILABLE', NULL, 10000),
+  (48, 1, 48, 'AVAILABLE', NULL, 10000),
+  (49, 1, 49, 'AVAILABLE', NULL, 10000),
+  (50, 1, 50, 'AVAILABLE', NULL, 10000);
