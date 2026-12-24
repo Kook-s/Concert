@@ -89,6 +89,13 @@ k6 run --summary-export k6/results/seat-expiry-recovery.json \
   k6/seat-expiry-recovery.js
 ```
 
+결제와 예약 만료가 같은 순간에 겹치는 상황은 스크립트가 Fixture 적재와 DB 확인까지 수행한다.
+`paid_but_expired`와 `paid_but_seat_open`이 0이어야 한다.
+
+```bash
+k6/run-payment-expiry-race.sh
+```
+
 ## 저장소 교차 검증
 
 대기열 실행 후 Redis에 활성 200개와 대기 100개가 있어야 한다.

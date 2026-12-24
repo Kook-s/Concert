@@ -30,16 +30,15 @@ public class SeatScheduler {
                 );
 
         for (Reservation unpaidReservation : unpaidReservations) {
-            Seat seat = concertRepository.findSeat(unpaidReservation.seatId());
+            // 조회한 뒤 결제가 끝난 예약은 만료시키지 않고, 좌석도 풀지 않는다.
+            if (!reservationRepository.changeStatusIfPaymentWaiting(unpaidReservation.id(), ReservationStatus.EXPIRED)) {
+                continue;
+            }
 
-            Seat updateSeat = seat.toAvailable();
-
+            Seat updateSeat = concertRepository.findSeat(unpaidReservation.seatId()).toAvailable();
             if (updateSeat != null) {
                 concertRepository.saveSeat(updateSeat);
             }
-
-            Reservation expiredReservation = unpaidReservation.changeStatus(ReservationStatus.EXPIRED);
-            reservationRepository.save(expiredReservation);
         }
     }
 }

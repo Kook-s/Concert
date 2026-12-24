@@ -62,4 +62,13 @@ public class ReservationRepositoryImpl implements ReservationRepository {
                 .map(ReservationEntity::of)
                 .toList();
     }
+
+    @Override
+    public boolean changeStatusIfPaymentWaiting(Long reservationId, ReservationStatus newStatus) {
+        return reservationJpaRepository.changeStatusIfMatches(
+                reservationId,
+                ReservationStatus.PAYMENT_WAITING,
+                newStatus
+        ) == 1;
+    }
 }

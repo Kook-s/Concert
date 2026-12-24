@@ -7,7 +7,6 @@ import io.concert.domain.model.Reservation;
 import io.concert.domain.model.Seat;
 import io.concert.domain.service.*;
 import io.concert.support.aop.DistributedLock;
-import io.concert.support.type.ReservationStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Component;
@@ -34,7 +33,7 @@ public class PaymentFacade {
 
         pointService.usePoint(point, seat.seatPrice());
 
-        reservationService.changeStatus(reservation, ReservationStatus.COMPLETED);
+        reservationService.completePayment(reservation);
 
         queueService.expireToken(token);
 
